@@ -36,24 +36,22 @@ const CompetitionPage: FC<{
       {/* Title */}
       <div className="flex flex-col gap-2">
         <Text type="headline" className="text-2xl">
-          ยินดีต้อนรับคุณ{teacher.firstname}
+          {t("greeting", { name: teacher.firstname })}
         </Text>
 
         <Text type="title" className="text-tertiary">
-          ลงทะเบียนในนามของโรงเรียน{" "}
-          <span className="font-bold">
-            กรุงเทพคริสเตียนวิทยาลัย (แผนกประถม)
-          </span>
-          <span>แก้ไขข้อมูลของคุณ</span>
+          {t("label.schoolRegistration")}{" "}
+          <span className="font-bold">{teacher.school}</span>
+          <span>{t("label.editInformation")}</span>
         </Text>
       </div>
 
       {/* Competition List */}
       <div className="flex flex-col gap-2">
-        <Text type="body">รายการที่ลงแข่งขัน</Text>
+        <Text type="body">{t("section.registeredCompetitions")}</Text>
         <Link href="/competition/register">
           <Button icon="add" className="w-full" variant="primary">
-            เพี่มรายการแข่งขัน
+            {t("action.addCompetition")}
           </Button>
         </Link>
         {CompetitionItems ? (
@@ -116,6 +114,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
     prefix: Prefix.Master,
     birthdate: "1992-05-12",
     gender: Gender.Male,
+    school: "กรุงเทพคริสเตียนวิทยาลัย (แผนกประถม)",
   };
 
   const CompetitionItems: Competition[] = [

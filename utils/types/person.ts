@@ -61,7 +61,9 @@ export type ChildPerson = {
   child: Child;
 } & BasePerson;
 
-export type ExternalTeacherPerson = {} & BasePerson;
+export type ExternalTeacherPerson = {
+  school: string;
+} & BasePerson;
 
 export type Child = {
   nickname?: string;

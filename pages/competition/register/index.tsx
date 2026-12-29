@@ -31,7 +31,7 @@ const CompetitionRegistrationPage: FC<{
       {/* Title */}
       <div className="flex flex-col gap-2">
         <Text type="headline" className="text-2xl">
-          ลงทะเบียนการแข่งขัน
+          {t("title.register")}
         </Text>
       </div>
 
@@ -62,7 +62,7 @@ const CompetitionRegistrationPage: FC<{
 
       <Link href="/competition">
         <Button className="w-full" variant="primary">
-          กลับ
+          {t("action.back")}
         </Button>
       </Link>
 
@@ -99,6 +99,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
     prefix: Prefix.Master,
     birthdate: "1992-05-12",
     gender: Gender.Male,
+    school: "กรุงเทพคริสเตียนวิทยาลัย (แผนกประถม)",
   };
 
   const CompetitionItems: Competition[] = [

@@ -1,14 +1,21 @@
 {
   "title": {
     "detailsDialog": "รายละเอียดการแข่งขัน",
-    "registrationDialog": "รายละเอียดการสมัครแข่งขัน"
+    "registrationDialog": "รายละเอียดการสมัครแข่งขัน",
+    "register": "ลงทะเบียนการแข่งขัน"
   },
+  "greeting": "ยินดีต้อนรับคุณ{name}",
   "section": {
     "description": "คำอธิบาย",
     "rules": "กติกาในการรับสมัคร",
     "coordinator": "ครูผู้ดูแล",
     "remarks": "หมายเหตุ",
-    "participants": "ผู้เข้าร่วมการแข่งขัน"
+    "participants": "ผู้เข้าร่วมการแข่งขัน",
+    "registeredCompetitions": "รายการที่ลงแข่งขัน"
+  },
+  "label": {
+    "schoolRegistration": "ลงทะเบียนในนามของโรงเรียน",
+    "editInformation": "แก้ไขข้อมูลของคุณ"
   },
   "field": {
     "teamSize": "ประเภทการแข่งขัน",
@@ -41,7 +48,9 @@
     "message": "ส่งข้อความ",
     "printTicket": "พิมพ์บัตรในการเข้าแข่งขัน",
     "viewCompetitionDetails": "ดูรายละเอียดการแข่งขัน",
-    "viewRegistrationDetails": "ดูรายละเอียดการสมัครแข่งขัน"
+    "viewRegistrationDetails": "ดูรายละเอียดการสมัครแข่งขัน",
+    "addCompetition": "เพี่มรายการแข่งขัน",
+    "back": "กลับ"
   },
   "status": {
     "Approved": "ถูกคัดเลือกแล้ว",

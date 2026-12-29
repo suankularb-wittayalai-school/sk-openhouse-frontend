@@ -1,4 +1,10 @@
-import { Competition, TeamMember } from "@/utils/types/competition";
+import {
+  Competition,
+  SubmissionStatus,
+  TeamAward,
+  TeamMember,
+  teams,
+} from "@/utils/types/competition";
 import {
   ExternalTeacherPerson,
   Gender,
@@ -11,9 +17,11 @@ export const mockTeacher: ExternalTeacherPerson = {
   firstname: "อติพล",
   lastname: "สุกฤษฎานนท์",
   created_at: "",
-  prefix: Prefix.Master,
+  prefix: Prefix.Mr,
   birthdate: "1992-05-12",
   gender: Gender.Male,
+  tel: "0812345678",
+  email: "atiphol@bcc.ac.th",
   school: "กรุงเทพคริสเตียนวิทยาลัย (แผนกประถม)",
 };
 
@@ -86,6 +94,19 @@ const mockTeamMembersRaw: TeamMember[] = [
   },
 ];
 
-export const mockTeamMembers: TeamMember[] = JSON.parse(
+const mockTeamMembers: TeamMember[] = JSON.parse(
   JSON.stringify(mockTeamMembersRaw),
 );
+
+export const mockTeam: teams = {
+  id: "team_9f8e7d6c-5b4a-4321-8765-fedcba098765",
+  created_at: "2026-12-29T08:30:00.000Z",
+  name: "ทีมจัดสวนถาด",
+  status: SubmissionStatus.pending,
+  award: TeamAward.participation,
+  competition_id: "1",
+  external_participant_id: "1",
+  external_teacher: mockTeacher,
+  reserved: false,
+  team_members: mockTeamMembers,
+};

@@ -18,9 +18,9 @@ const CompetitionCoordinatorSection: FC<{
         self-stretch"
     >
       <Text type="body">{t("section.coordinator")}</Text>
-      <Card className="w-full flex-col">
+      <Card className="w-full flex-col px-2">
         <div className="flex gap-1">
-          <MaterialIcon icon="face" size={20} className="text-primary" />
+          <MaterialIcon icon="face" size={24} className="text-primary" />
           <Text type="title">{name}</Text>
         </div>
         <div className="inline-flex justify-between self-stretch">

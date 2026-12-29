@@ -1,4 +1,4 @@
-import { Person } from "@/utils/types/person";
+import { ExternalTeacherPerson, Person } from "@/utils/types/person";
 
 export type Competition = {
   id?: string;
@@ -35,6 +35,7 @@ export type teams = {
   award: TeamAward | TeamAward.participation;
   competition_id: string;
   external_participant_id: string;
+  external_teacher?: ExternalTeacherPerson;
   reserved: boolean;
   team_members?: TeamMember[];
 };

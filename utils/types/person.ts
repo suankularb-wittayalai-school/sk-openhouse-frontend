@@ -63,6 +63,7 @@ export type ChildPerson = {
 
 export type ExternalTeacherPerson = {
   school: string;
+  email?: string;
 } & BasePerson;
 
 export type Child = {

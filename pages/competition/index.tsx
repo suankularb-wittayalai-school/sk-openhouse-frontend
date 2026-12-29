@@ -7,25 +7,20 @@ import { useTranslations } from "next-intl";
 import { FC, useState } from "react";
 import CompetitionCard from "@/components/competition/CompetitionCard";
 import CompetitionRegistrationDialog from "@/components/competition/CompetitionRegistrationDialog";
-import {
-  Competition,
-  SubmissionStatus,
-  TeamAward,
-  TeamMember,
-} from "@/utils/types/competition";
+import { Competition, teams } from "@/utils/types/competition";
 import { ExternalTeacherPerson } from "@/utils/types/person";
 import {
   mockCompetitions,
   mockTeacher,
-  mockTeamMembers,
+  mockTeam,
 } from "@/utils/mocks/competition";
 import Link from "next/link";
 
 const CompetitionPage: FC<{
   teacher: ExternalTeacherPerson;
   CompetitionItems: Competition[] | null;
-  teamMembers: TeamMember[];
-}> = ({ teacher, CompetitionItems, teamMembers }) => {
+  team: teams;
+}> = ({ teacher, CompetitionItems, team }) => {
   const [selectedCompetition, setSelectedCompetition] =
     useState<Competition | null>(null);
   const t = useTranslations("competition");
@@ -83,11 +78,10 @@ const CompetitionPage: FC<{
       {selectedCompetition && (
         <CompetitionRegistrationDialog
           competition={selectedCompetition}
-
-          //PlaceHolder
-          teamMembers={teamMembers}
-          status={SubmissionStatus.pending}
-          award={TeamAward.participation}
+          teamMembers={team.team_members ?? []}
+          status={team.status}
+          award={team.award}
+          teacher={team.external_teacher}
           onClose={() => setSelectedCompetition(null)}
         />
       )}
@@ -108,7 +102,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
       messages,
       teacher: mockTeacher,
       CompetitionItems: mockCompetitions,
-      teamMembers: mockTeamMembers,
+      team: mockTeam,
     },
   };
 };

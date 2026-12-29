@@ -9,7 +9,7 @@ const CompetitionStatusCard: FC<{ status: SubmissionStatus }> = ({
 }) => {
   const t = useTranslations("competition");
   return (
-    <Card className="flex w-full flex-row items-center justify-between">
+    <Card className="flex w-full flex-row items-center justify-between p-2!">
       <Text type="title" className="text-tertiary opacity-50">
         {t("field.status")}
       </Text>

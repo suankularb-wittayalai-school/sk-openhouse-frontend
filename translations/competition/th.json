@@ -1,0 +1,46 @@
+{
+  "title": {
+    "detailsDialog": "รายละเอียดการแข่งขัน",
+    "registrationDialog": "รายละเอียดการสมัคร"
+  },
+  "section": {
+    "description": "คำอธิบาย",
+    "rules": "กติกาในการรับสมัคร",
+    "coordinator": "ครูผู้ดูแล",
+    "remarks": "หมายเหตุ",
+    "participants": "ผู้เข้าร่วมการแข่งขัน"
+  },
+  "field": {
+    "teamSize": "ประเภทการแข่งขัน",
+    "grades": "ระดับชั้นในการแข่งขัน",
+    "registrationsPerSchool": "จำนวนการรับสมัครต่อโรงเรียน",
+    "totalRegistrations": "จำนวนการรับสมัครทั้งหมด",
+    "registrationDeadline": "วันปิดรับสมัคร",
+    "location": "สถานที่",
+    "status": "สถานะปัจจุบัน",
+    "certificate": "ประกาศนียบัตร"
+  },
+  "value": {
+    "teamSize": "ทีมละ {size} คน",
+    "maxTeam": "{max} ทีม (สมัครแล้ว {registered} ทีม)",
+    "registeredTeams": "สมัครไปแล้ว {registered} จาก {max} ทีม"
+  },
+  "contact": {
+    "tel": "มือถือ",
+    "email": "อีเมล"
+  },
+  "action": {
+    "register": "ลงทะเบียน",
+    "close": "ปิด",
+    "call": "โทร",
+    "message": "ส่งข้อความ",
+    "printTicket": "พิมพ์บัตรในการเข้าแข่งขัน",
+    "viewCompetitionDetails": "ดูรายละเอียดการแข่งขัน",
+    "viewRegistrationDetails": "ดูรายข้อมูลสมัครแข่งขัน"
+  },
+  "status": {
+    "Approved": "ถูกคัดเลือกแล้ว",
+    "Rejected": "ไม่ได้รับคัดเลือก",
+    "Pending": "กำลังคัดเลือก"
+  }
+}

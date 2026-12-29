@@ -1,7 +1,7 @@
 {
   "title": {
     "detailsDialog": "รายละเอียดการแข่งขัน",
-    "registrationDialog": "รายละเอียดการสมัคร"
+    "registrationDialog": "รายละเอียดการสมัครแข่งขัน"
   },
   "section": {
     "description": "คำอธิบาย",
@@ -20,8 +20,13 @@
     "status": "สถานะปัจจุบัน",
     "certificate": "ประกาศนียบัตร"
   },
+  "grade": {
+    "primary": "ป.",
+    "secondary": "ม."
+  },
   "value": {
     "teamSize": "ทีมละ {size} คน",
+    "grades": "{startPrefix}{start}-{endPrefix}{end}",
     "maxTeam": "{max} ทีม (สมัครแล้ว {registered} ทีม)",
     "registeredTeams": "สมัครไปแล้ว {registered} จาก {max} ทีม"
   },
@@ -36,7 +41,7 @@
     "message": "ส่งข้อความ",
     "printTicket": "พิมพ์บัตรในการเข้าแข่งขัน",
     "viewCompetitionDetails": "ดูรายละเอียดการแข่งขัน",
-    "viewRegistrationDetails": "ดูรายข้อมูลสมัครแข่งขัน"
+    "viewRegistrationDetails": "ดูรายละเอียดการสมัครแข่งขัน"
   },
   "status": {
     "Approved": "ถูกคัดเลือกแล้ว",

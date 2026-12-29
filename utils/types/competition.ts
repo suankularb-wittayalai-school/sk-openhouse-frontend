@@ -1,5 +1,4 @@
 import { Person } from "@/utils/types/person";
-import { Gender, Prefix, SchoolGrade } from "@/utils/types/person";
 
 export type Competition = {
   id?: string;

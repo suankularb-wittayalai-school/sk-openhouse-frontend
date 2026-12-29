@@ -19,6 +19,7 @@ const LandingPage: FC<{
   scheduleItems: ScheduleItem[] | null;
 }> = ({ busRoutes, scheduleItems }) => {
   const t = useTranslations("landing");
+  const tx = useTranslations("common");
   return (
     <div className="mt-5.5 flex flex-col gap-6 p-3 pt-0">
       {/* Title */}
@@ -39,10 +40,10 @@ const LandingPage: FC<{
             className="border-primary-border text-primary flex flex-col gap-0.5
               rounded-lg! border bg-white p-2"
           >
-            <p className="text-sm">
-              Oops, we've messed up. Please try again later!
+            <p className="text-sm">{tx("error.generic")}</p>
+            <p className="text-xs opacity-50">
+              {tx("error.unreachable")}
             </p>
-            <p className="text-xs opacity-50">(API Endpoint Unreachable)</p>
           </div>
         )}
       </div>

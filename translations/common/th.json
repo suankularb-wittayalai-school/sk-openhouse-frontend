@@ -6,5 +6,9 @@
     "myregistration": "การลงทะเบียนของฉัน",
     "loggedAccount": "บัญชีที่เข้าสู่ระบบอยู่"
   },
-  "action": { "close": "ปิด" }
+  "action": { "close": "ปิด" },
+  "error": {
+    "generic": "Oops, we've messed up. Please try again later!",
+    "unreachable": "(API Endpoint Unreachable)"
+  }
 }

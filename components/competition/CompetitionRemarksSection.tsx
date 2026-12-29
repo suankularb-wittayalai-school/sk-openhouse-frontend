@@ -2,7 +2,7 @@ import { FC } from "react";
 import Text from "@/components/common/Text";
 import { useTranslations } from "next-intl";
 
-const CompetitionRemarksSection: FC<{}> = () => {
+const CompetitionRemarksSection: FC = () => {
   const t = useTranslations("competition");
   return (
     <div

@@ -29,7 +29,7 @@ const CompetitionTeamMemberCard: StylableFC<{
       {showCertificate && (
         <Link href="">
           <Text type="title" className="underline">
-            {t("title.certificate")}
+            {t("field.certificate")}
           </Text>
         </Link>
       )}

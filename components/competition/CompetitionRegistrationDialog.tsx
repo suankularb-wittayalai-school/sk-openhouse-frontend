@@ -1,11 +1,10 @@
 import Button from "@/components/common/Button";
-import CardContainer from "@/components/common/CardContainer";
 import Dialog from "@/components/common/Dialog";
 import Text from "@/components/common/Text";
 import CompetitionCoordinatorSection from "@/components/competition/CompetitionCoordinatorSection";
 import CompetitionRemarksSection from "@/components/competition/CompetitionRemarksSection";
 import CompetitionStatusCard from "@/components/competition/CompetitionStatusCard";
-import CompetitionTeamMemberCard from "@/components/competition/CompetitionTeamMemberCard";
+import CompetitionTeamMembersSection from "@/components/competition/CompetitionTeamMembersSection";
 import constructName from "@/utils/helpers/constructName";
 import { StylableFC } from "@/utils/types/common";
 import {
@@ -48,17 +47,10 @@ const CompetitionRegistrationDialog: StylableFC<{
         {status === SubmissionStatus.approved && (
           <Button variant="primarySurface">{t("action.printTicket")}</Button>
         )}
-        <div className="flex w-full flex-col gap-1">
-          <Text type="body">{t("section.participants")}</Text>
-          <CardContainer>
-            {teamMembers.map((member) => (
-              <CompetitionTeamMemberCard
-                member={member}
-                showCertificate={new Date() > CERTIFICATE_RELEASE_TIME}
-              />
-            ))}
-          </CardContainer>
-        </div>
+        <CompetitionTeamMembersSection
+          teamMembers={teamMembers}
+          showCertificate={new Date() > CERTIFICATE_RELEASE_TIME}
+        />
         <CompetitionCoordinatorSection
           name={coordinatorName}
           tel={teacher?.tel ?? ""}

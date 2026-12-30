@@ -11,7 +11,10 @@
     "coordinator": "ครูผู้ดูแล",
     "remarks": "หมายเหตุ",
     "participants": "ผู้เข้าร่วมการแข่งขัน",
-    "registeredCompetitions": "รายการที่ลงแข่งขัน"
+    "registeredCompetitions": "รายการที่ลงแข่งขัน",
+    "status": "สถานะ",
+    "school": "โรงเรียน",
+    "competitionResult": "ผลการแข่งขัน"
   },
   "label": {
     "schoolRegistration": "ลงทะเบียนในนามของโรงเรียน",
@@ -35,7 +38,8 @@
     "teamSize": "ทีมละ {size} คน",
     "grades": "{startPrefix}{start}-{endPrefix}{end}",
     "maxTeam": "{max} ทีม (สมัครแล้ว {registered} ทีม)",
-    "registeredTeams": "สมัครไปแล้ว {registered} จาก {max} ทีม"
+    "registeredTeams": "สมัครไปแล้ว {registered} จาก {max} ทีม",
+    "waitingForConfirmation": "กำลังรอการยืนยัน"
   },
   "contact": {
     "tel": "มือถือ",

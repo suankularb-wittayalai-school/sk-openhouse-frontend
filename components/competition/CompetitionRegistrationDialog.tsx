@@ -1,12 +1,12 @@
 import Button from "@/components/common/Button";
-import Card from "@/components/common/Card";
 import CardContainer from "@/components/common/CardContainer";
 import Dialog from "@/components/common/Dialog";
-import MaterialIcon from "@/components/common/MaterialIcon";
 import Text from "@/components/common/Text";
 import CompetitionCoordinatorSection from "@/components/competition/CompetitionCoordinatorSection";
 import CompetitionRemarksSection from "@/components/competition/CompetitionRemarksSection";
 import CompetitionStatusCard from "@/components/competition/CompetitionStatusCard";
+import CompetitionTeamMemberCard from "@/components/competition/CompetitionTeamMemberCard";
+import constructName from "@/utils/helpers/constructName";
 import { StylableFC } from "@/utils/types/common";
 import {
   Competition,
@@ -16,7 +16,7 @@ import {
 } from "@/utils/types/competition";
 import { ExternalTeacherPerson } from "@/utils/types/person";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { pick } from "radash";
 
 const CompetitionRegistrationDialog: StylableFC<{
   competition: Competition;
@@ -27,9 +27,8 @@ const CompetitionRegistrationDialog: StylableFC<{
   onClose: () => void;
 }> = ({ competition, teamMembers, status, award, teacher, onClose }) => {
   const t = useTranslations("competition");
-  const tx = useTranslations("person.prefix");
   const coordinatorName = teacher
-    ? `${tx(teacher.prefix)} ${teacher.firstname} ${teacher.lastname}`
+    ? constructName(pick(teacher, ["prefix", "firstname", "lastname"]))
     : "";
   // Rough aproximation for the event end time; have to confirm again
   const CERTIFICATE_RELEASE_TIME = new Date("2027-01-24T18:00:00");
@@ -53,24 +52,10 @@ const CompetitionRegistrationDialog: StylableFC<{
           <Text type="body">{t("section.participants")}</Text>
           <CardContainer>
             {teamMembers.map((member) => (
-              <Card
-                className="w-full flex-row items-center justify-between gap-2 p-2!"
-                key={member.id}
-              >
-                <div className="flex flex-row items-center gap-2">
-                  <MaterialIcon icon="face" className="text-primary" />
-                  <Text type="title">
-                  {`${tx(member.person.prefix)} ${member.person.firstname} ${member.person.lastname}`}
-                  </Text>
-                </div>
-                {new Date() > CERTIFICATE_RELEASE_TIME && (
-                  <Link href="">
-                    <Text type="title" className="underline">
-                      {t("title.certificate")}
-                    </Text>
-                  </Link>
-                )}
-              </Card>
+              <CompetitionTeamMemberCard
+                member={member}
+                showCertificate={new Date() > CERTIFICATE_RELEASE_TIME}
+              />
             ))}
           </CardContainer>
         </div>

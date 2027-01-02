@@ -6,6 +6,7 @@ import CompetitionTeacherForm from "@/components/competition/subcomponents/Compe
 import { Competition, CompetitionRegistration } from "@/utils/types/competition";
 import { ExternalTeacherPerson, Prefix } from "@/utils/types/person";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/router";
 import { type FC } from "react";
 import { FormProvider, useFieldArray, useForm } from "react-hook-form";
 
@@ -14,6 +15,7 @@ const CompetitionRegistrationForm: FC<{
   teacher: ExternalTeacherPerson;
 }> = ({ competition, teacher }) => {
   const t = useTranslations("competition.registration");
+  const router = useRouter();
 
   const formMethods = useForm<CompetitionRegistration>({
     defaultValues: {
@@ -55,6 +57,7 @@ const CompetitionRegistrationForm: FC<{
   //TODO: Wait for api
   const onSubmit = (data: CompetitionRegistration) => {
     console.log("Competition registration:", data);
+    router.push("/competition/register/success");
   };
 
   return (

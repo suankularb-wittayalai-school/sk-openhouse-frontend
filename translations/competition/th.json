@@ -66,6 +66,12 @@
     },
     "action": {
       "continue": "ต่อไป"
+    },
+    "success": {
+      "title": "ลงทะเบียนสำเร็จแล้ว",
+      "descriptionPrefix": "คุณสามารถกลับไปหน้า",
+      "descriptionLink": "การลงทะเบียนของฉัน",
+      "descriptionSuffix": "เพื่อติดตามสถานะการรับสมัครของคุณได้"
     }
   },
   "action": {

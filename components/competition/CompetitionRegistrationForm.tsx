@@ -1,0 +1,78 @@
+import Button from "@/components/common/Button";
+import Text from "@/components/common/Text";
+import TextField from "@/components/common/TextField";
+import CompetitionStudentForm from "@/components/competition/subcomponents/CompetitionStudentForm";
+import CompetitionTeacherForm from "@/components/competition/subcomponents/CompetitionTeacherForm";
+import { Competition, CompetitionRegistration } from "@/utils/types/competition";
+import { ExternalTeacherPerson, Prefix } from "@/utils/types/person";
+import { useTranslations } from "next-intl";
+import { type FC } from "react";
+import { FormProvider, useFieldArray, useForm } from "react-hook-form";
+
+const CompetitionRegistrationForm: FC<{
+  competition: Competition;
+  teacher: ExternalTeacherPerson;
+}> = ({ competition, teacher }) => {
+  const t = useTranslations("competition.registration");
+
+  const formMethods = useForm<CompetitionRegistration>({
+    defaultValues: {
+      name: "",
+      teacher: {
+        prefix: teacher.prefix,
+        firstname: teacher.firstname,
+        lastname: teacher.lastname,
+        gender: teacher.gender,
+        birthdate: teacher.birthdate,
+        tel: teacher.tel,
+        email: teacher.email,
+      },
+      students: Array.from({ length: competition.team_size }, () => ({
+        prefix: Prefix.Master,
+        firstname: "",
+        lastname: "",
+        grade_level: "",
+        birthdate: "",
+      })),
+    },
+  });
+
+  const { fields: studentFields } = useFieldArray({
+    control: formMethods.control,
+    name: "students",
+  });
+
+  //TODO: Wait for api
+  const onSubmit = (data: CompetitionRegistration) => {
+    console.log("Competition registration:", data);
+  };
+
+  return (
+    <FormProvider {...formMethods}>
+      <form className="flex flex-col gap-3" onSubmit={formMethods.handleSubmit(onSubmit)}>
+        <TextField
+          label={t("field.teamName")}
+          {...formMethods.register("name", { required: true })}
+        />
+
+        <div className="flex flex-col gap-1">
+          <Text type="body">{t("section.teacher")}</Text>
+          <CompetitionTeacherForm />
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <Text type="body">{t("section.students")}</Text>
+          <div className="flex flex-col gap-1.5">
+            {studentFields.map((field, idx) => (
+              <CompetitionStudentForm count={idx + 1} key={field.id} />
+            ))}
+          </div>
+        </div>
+
+        <Button variant="primary">{t("action.continue")}</Button>
+      </form>
+    </FormProvider>
+  );
+};
+
+export default CompetitionRegistrationForm;

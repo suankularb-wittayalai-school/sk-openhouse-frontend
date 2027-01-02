@@ -14,7 +14,12 @@ type SelectProps = StylableFC<
 const Select: SelectProps = ({ label, children, className, ...props }) => (
   <div className={cn("flex flex-1 flex-col gap-0.5", className)}>
     <Text type="body">{label}</Text>
-    <div className="relative flex flex-col">
+    <div
+      className={cn(
+        "relative flex flex-col",
+        props.disabled && "pointer-events-none cursor-not-allowed opacity-50",
+      )}
+    >
       <select
         className="border-primary-border text-tertiary h-8 appearance-none
           gap-2.5 rounded-sm border py-1 pr-8 pl-2 text-sm leading-[120%]

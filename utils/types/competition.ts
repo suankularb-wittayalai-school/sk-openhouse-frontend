@@ -1,4 +1,4 @@
-import { ExternalTeacherPerson, Person } from "@/utils/types/person";
+import { ExternalTeacherPerson, Person, Prefix } from "@/utils/types/person";
 
 export type Competition = {
   id?: string;
@@ -13,6 +13,23 @@ export type Competition = {
   team_size: number;
 };
 
+export type CompetitionTeacherRegistration = Pick<
+  ExternalTeacherPerson,
+  "prefix" | "firstname" | "lastname" | "gender" | "birthdate" | "tel" | "email"
+>;
+
+export type CompetitionStudentRegistration = {
+  prefix: Prefix;
+  firstname: string;
+  lastname: string;
+  grade_level: string;
+  birthdate: string;
+};
+
+export type CompetitionRegistration = Pick<teams, "name"> & {
+  teacher: CompetitionTeacherRegistration;
+  students: CompetitionStudentRegistration[];
+};
 
 export enum SubmissionStatus {
   approved = "Approved",

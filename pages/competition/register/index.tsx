@@ -3,6 +3,7 @@ import { GetServerSideProps } from "next";
 import Text from "@/components/common/Text";
 import Button from "@/components/common/Button";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/router";
 import { FC, useState } from "react";
 import CompetitionCard from "@/components/competition/CompetitionCard";
 import CompetitionDetailsDialog from "@/components/competition/CompetitionDetailsDialog";
@@ -17,6 +18,7 @@ const CompetitionRegistrationPage: FC<{
     useState<Competition | null>(null);
   const t = useTranslations("competition");
   const tx = useTranslations("common");
+  const router = useRouter();
 
   return (
     <div className="mt-5.5 flex flex-col gap-6 p-3 pt-0">
@@ -66,7 +68,9 @@ const CompetitionRegistrationPage: FC<{
           registeredTeams={0}
           registeredTeamsfromInstitution={0}
 
-          onRegister={() => setSelectedCompetition(null)}
+          onRegister={() =>
+            router.push(`/competition/register/${selectedCompetition.id}`)
+          }
           onClose={() => setSelectedCompetition(null)}
         />
       )}

@@ -43,12 +43,12 @@ export const mockCompetitions: Competition[] = [
     description: `เสกโลกใบจิ๋ว... ในจินตนาการของคุณ!  ขอเชิญร่วมประชัน ไอเดียใน "การแข่งขันจัดสวนถาด" เปลี่ยนมุมเล็กๆ ให้มีชีวิต`,
     location: "ใต้อาคาร 123 ปีฯ",
     start_grade_level: 4,
-    end_grade_level: 6,
+    end_grade_level: 9,
     max_per_institution: 2,
     max_teams: 20,
     team_size: 2,
-  },
-];
+    },
+  ];
 
 const mockTeamMembersRaw: TeamMember[] = [
   {

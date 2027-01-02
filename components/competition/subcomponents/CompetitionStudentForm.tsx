@@ -16,12 +16,17 @@ const CompetitionStudentForm: FC<{
   const t = useTranslations("competition.registration.field");
   const tx = useTranslations("person");
 
-  const { register, control } = useFormContext<CompetitionRegistration>();
+  const {
+    register,
+    control,
+    formState: { errors },
+  } = useFormContext<CompetitionRegistration>();
   const fp = (
     s: FieldPath<CompetitionRegistration["students"]["0"]>,
   ): FieldPath<CompetitionRegistration> =>
     (`students.${count - 1}.` + s) as FieldPath<CompetitionRegistration>;
   const gradeLevel = useWatch({ control, name: fp("grade_level") });
+  const studentErrors = errors.students?.[count - 1];
 
   return (
     <Card className="flex-col">
@@ -33,6 +38,7 @@ const CompetitionStudentForm: FC<{
           label={t("prefix")}
           {...register(fp("prefix"), { required: true })}
           className="max-w-20"
+          error={!!studentErrors?.prefix}
         >
           <option value={Prefix.Master}>{tx("prefix.master")}</option>
           <option value={Prefix.Miss}>{tx("prefix.miss")}</option>
@@ -44,6 +50,7 @@ const CompetitionStudentForm: FC<{
             setValueAs: (v: string) => (v.trim() === "" ? undefined : v.trim()),
           })}
           className="grow"
+          error={!!studentErrors?.firstname}
         />
         <TextField
           label={t("lastname")}
@@ -52,6 +59,7 @@ const CompetitionStudentForm: FC<{
             setValueAs: (v: string) => (v.trim() === "" ? undefined : v.trim()),
           })}
           className="grow"
+          error={!!studentErrors?.lastname}
         />
       </div>
       <div className="grid grid-cols-2 gap-1.5">
@@ -59,6 +67,7 @@ const CompetitionStudentForm: FC<{
           label={t("gradeLevel")}
           {...register(fp("grade_level"), { required: true })}
           selectClassName={!gradeLevel ? "text-tertiary/50" : undefined}
+          error={!!studentErrors?.grade_level}
         >
           <option value="" disabled>
             {t("selectGradeLevel")}
@@ -72,6 +81,7 @@ const CompetitionStudentForm: FC<{
         <DatePicker
           label={t("birthdate")}
           {...register(fp("birthdate"), { required: true })}
+          error={!!studentErrors?.birthdate}
         />
       </div>
     </Card>

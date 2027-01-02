@@ -47,7 +47,14 @@ const AdultRegistrationForm: FC<AdultRegistrationFormProps> = ({
   const t = useTranslations("person");
   const tx = useTranslations("register.family.label");
 
-  const { register, getValues } = useFormContext<FamilyCreate | FamilyUpdate>();
+  const {
+    register,
+    getValues,
+    formState: { errors },
+  } = useFormContext<FamilyCreate | FamilyUpdate>();
+  const personErrors = isRegistrant
+    ? errors.registrant
+    : errors.adults?.[count - 2];
   const fp = (
     s: FieldPath<FamilyCreate["registrant"] | FamilyUpdate["registrant"]>,
   ): FieldPath<FamilyCreate | FamilyUpdate> =>
@@ -86,6 +93,7 @@ const AdultRegistrationForm: FC<AdultRegistrationFormProps> = ({
           label={tx("prefix")}
           {...register(fp("prefix"), { required: true })}
           className="max-w-20"
+          error={!!personErrors?.prefix}
         >
           <option value={Prefix.Mr}>{t("prefix.mr")}</option>
           <option value={Prefix.Ms}>{t("prefix.ms")}</option>
@@ -98,6 +106,7 @@ const AdultRegistrationForm: FC<AdultRegistrationFormProps> = ({
             setValueAs: (v: string) => (v.trim() === "" ? undefined : v.trim()),
           })}
           className="grow"
+          error={!!personErrors?.firstname}
         />
         <TextField
           label={tx("lastname")}
@@ -106,12 +115,14 @@ const AdultRegistrationForm: FC<AdultRegistrationFormProps> = ({
             setValueAs: (v: string) => (v.trim() === "" ? undefined : v.trim()),
           })}
           className="grow"
+          error={!!personErrors?.lastname}
         />
       </div>
       <div className="flex gap-1.5">
         <Select
           label={tx("gender")}
           {...register(fp("gender"), { required: true })}
+          error={!!personErrors?.gender}
         >
           <option value={Gender.Male}>{t("gender.male")}</option>
           <option value={Gender.Female}>{t("gender.female")}</option>
@@ -124,6 +135,7 @@ const AdultRegistrationForm: FC<AdultRegistrationFormProps> = ({
             max: getDateEighteenYearsAgo(),
             setValueAs: (v: string) => (v === "" ? undefined : v),
           })}
+          error={!!personErrors?.birthdate}
         />
       </div>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-1.5">
@@ -136,6 +148,7 @@ const AdultRegistrationForm: FC<AdultRegistrationFormProps> = ({
         <Select
           label={tx("relationshipToChild")}
           {...register(fp("relationship_to_child"), { required: true })}
+          error={!!personErrors?.relationship_to_child}
         >
           <option value={RelationshipToChild.Father}>
             {t("relationshipToChild.father")}

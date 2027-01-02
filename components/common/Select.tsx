@@ -9,6 +9,7 @@ type SelectProps = StylableFC<
     label: string;
     children: ReactNode;
     selectClassName?: string;
+    error?: boolean;
   } & SelectHTMLAttributes<HTMLSelectElement>
 >;
 
@@ -17,10 +18,13 @@ const Select: SelectProps = ({
   children,
   className,
   selectClassName,
+  error,
   ...props
 }) => (
   <div className={cn("flex flex-1 flex-col gap-0.5", className)}>
-    <Text type="body">{label}</Text>
+    <Text type="body" className={cn(error && "text-error! opacity-100!")}>
+      {label}
+    </Text>
     <div
       className={cn(
         "relative flex flex-col",
@@ -28,10 +32,11 @@ const Select: SelectProps = ({
       )}
     >
       <select
+        aria-invalid={error}
         className={cn(
-          `border-primary-border text-tertiary h-8 appearance-none gap-2.5
-          rounded-sm border py-1 pr-8 pl-2 text-sm leading-[120%] font-normal
-          focus:outline-none`,
+          `text-tertiary h-8 appearance-none gap-2.5 rounded-sm border py-1
+          pr-8 pl-2 text-sm leading-[120%] font-normal focus:outline-none`,
+          error ? "border-error" : "border-primary-border",
           selectClassName,
         )}
         {...props}

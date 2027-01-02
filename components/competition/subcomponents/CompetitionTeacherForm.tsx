@@ -11,7 +11,11 @@ const CompetitionTeacherForm = () => {
   const t = useTranslations("competition.registration.field");
   const tx = useTranslations("person");
 
-  const { register } = useFormContext<CompetitionRegistration>();
+  const {
+    register,
+    formState: { errors },
+  } = useFormContext<CompetitionRegistration>();
+  const teacherErrors = errors.teacher;
 
   return (
     <Card className="flex-col">
@@ -20,6 +24,7 @@ const CompetitionTeacherForm = () => {
           label={t("prefix")}
           {...register("teacher.prefix", { required: true })}
           className="max-w-20"
+          error={!!teacherErrors?.prefix}
           disabled
         >
           <option value={Prefix.Mr}>{tx("prefix.mr")}</option>
@@ -33,6 +38,7 @@ const CompetitionTeacherForm = () => {
             setValueAs: (v: string) => (v.trim() === "" ? undefined : v.trim()),
           })}
           className="grow"
+          error={!!teacherErrors?.firstname}
           disabled
         />
         <TextField
@@ -42,6 +48,7 @@ const CompetitionTeacherForm = () => {
             setValueAs: (v: string) => (v.trim() === "" ? undefined : v.trim()),
           })}
           className="grow"
+          error={!!teacherErrors?.lastname}
           disabled
         />
       </div>
@@ -49,6 +56,7 @@ const CompetitionTeacherForm = () => {
         <Select
           label={t("gender")}
           {...register("teacher.gender", { required: true })}
+          error={!!teacherErrors?.gender}
           disabled
         >
           <option value={Gender.Male}>{tx("gender.male")}</option>
@@ -58,17 +66,20 @@ const CompetitionTeacherForm = () => {
         <DatePicker
           label={t("birthdate")}
           {...register("teacher.birthdate", { required: true })}
+          error={!!teacherErrors?.birthdate}
           disabled
         />
       </div>
       <TextField
         label={t("tel")}
         {...register("teacher.tel", { required: true })}
+        error={!!teacherErrors?.tel}
         disabled
       />
       <TextField
         label={t("email")}
         {...register("teacher.email", { required: true })}
+        error={!!teacherErrors?.email}
         disabled
       />
     </Card>

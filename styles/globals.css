@@ -14,6 +14,8 @@
   --primary-border: #cfd5e6;
   --secondary: #ff7474;
   --on-secondary: #ffffff;
+  --error: #d9534f;
+  --on-error: #ffffff;
 }
 
 [data-theme="orange"] {
@@ -42,6 +44,9 @@
   --color-on-secondary: var(--on-secondary);
 
   --color-tertiary: var(--tertiary);
+
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
 
   --color-primary-surface: var(--primary-surface);
   --color-on-surface-variant: var(--on-surface-variant);

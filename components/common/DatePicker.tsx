@@ -5,21 +5,25 @@ import { InputHTMLAttributes } from "react";
 import MaterialIcon from "@/components/common/MaterialIcon";
 
 type DatePickerProps = StylableFC<
-  { label: string } & InputHTMLAttributes<HTMLInputElement>
+  { label: string; error?: boolean } & InputHTMLAttributes<HTMLInputElement>
 >;
 
-const DatePicker: DatePickerProps = ({ label, ...props }) => (
+const DatePicker: DatePickerProps = ({ label, error, ...props }) => (
   <div className="flex w-full flex-1 flex-col items-start gap-0.5 text-right">
-    <Text type="body">{label}</Text>
+    <Text type="body" className={cn(error && "text-error! opacity-100!")}>
+      {label}
+    </Text>
     <div
       className={cn(
-        `border-primary-border text-tertiary relative flex h-8 w-full
-        items-center rounded-sm border text-sm leading-[120%] font-normal`,
+        `text-tertiary relative flex h-8 w-full items-center rounded-sm border
+        text-sm leading-[120%] font-normal`,
+        error ? "border-error" : "border-primary-border",
         props.disabled && "pointer-events-none cursor-not-allowed opacity-50",
       )}
     >
       <input
         type="date"
+        aria-invalid={error}
         {...props}
         onClick={(e) => {
           props.onClick?.(e);

@@ -30,7 +30,12 @@ const ChildRegistrationForm: FC<ChildRegisterationFormProps> = ({
   const t = useTranslations("person");
   const tx = useTranslations("register.family.label");
 
-  const { register, getValues } = useFormContext<FamilyCreate | FamilyUpdate>();
+  const {
+    register,
+    getValues,
+    formState: { errors },
+  } = useFormContext<FamilyCreate | FamilyUpdate>();
+  const childErrors = errors.children?.[count - 1];
   const fp = (
     s: FieldPath<(FamilyCreate | FamilyUpdate)["children"]["0"]>,
   ): FieldPath<FamilyCreate | FamilyUpdate> =>
@@ -57,6 +62,7 @@ const ChildRegistrationForm: FC<ChildRegisterationFormProps> = ({
         <Select
           label={tx("prefix")}
           {...register(fp("prefix"), { required: true })}
+          error={!!childErrors?.prefix}
         >
           <option value={Prefix.Master}>{t("prefix.master")}</option>
           <option value={Prefix.Miss}>{t("prefix.miss")}</option>
@@ -68,6 +74,7 @@ const ChildRegistrationForm: FC<ChildRegisterationFormProps> = ({
             setValueAs: (v: string) => (v.trim() === "" ? undefined : v.trim()),
           })}
           className="grow"
+          error={!!childErrors?.firstname}
         />
         <TextField
           label={tx("lastname")}
@@ -76,12 +83,14 @@ const ChildRegistrationForm: FC<ChildRegisterationFormProps> = ({
             setValueAs: (v: string) => (v.trim() === "" ? undefined : v.trim()),
           })}
           className="grow"
+          error={!!childErrors?.lastname}
         />
       </div>
       <div className="grid grid-cols-2 gap-1.5">
         <Select
           label={tx("gender")}
           {...register(fp("gender"), { required: true })}
+          error={!!childErrors?.gender}
         >
           <option value={Gender.Male}>{t("gender.male")}</option>
           <option value={Gender.Female}>{t("gender.female")}</option>
@@ -94,6 +103,7 @@ const ChildRegistrationForm: FC<ChildRegisterationFormProps> = ({
             min: getDateEighteenYearsAgo(),
             setValueAs: (v: string) => (v === "" ? undefined : v),
           })}
+          error={!!childErrors?.birthdate}
         />
       </div>
       <div
@@ -106,12 +116,14 @@ const ChildRegistrationForm: FC<ChildRegisterationFormProps> = ({
           {...register(fp("child.nickname"), {
             setValueAs: (v: string) => (v.trim() === "" ? undefined : v.trim()),
           })}
+          error={!!childErrors?.child?.nickname}
         />
         <Select
           label="สนใจศึกษาต่อชั้น..."
           {...register(fp("child.next_grade"), {
             required: true,
           })}
+          error={!!childErrors?.child?.next_grade}
         >
           <option value={SchoolGrade.M1}>ม.1</option>
           <option value={SchoolGrade.M4}>ม.4</option>
@@ -122,6 +134,7 @@ const ChildRegistrationForm: FC<ChildRegisterationFormProps> = ({
             required: true,
             valueAsNumber: true,
           })}
+          error={!!childErrors?.child?.expected_graduation_year}
         >
           {GRADUATION_YEARS.map((year) => (
             <option value={year} key={year}>
@@ -137,6 +150,7 @@ const ChildRegistrationForm: FC<ChildRegisterationFormProps> = ({
             required: true,
             setValueAs: (v: string) => (v.trim() === "" ? undefined : v.trim()),
           })}
+          error={!!childErrors?.child?.school}
         />
       </div>
     </Card>

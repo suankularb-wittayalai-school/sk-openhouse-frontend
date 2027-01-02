@@ -50,6 +50,8 @@ const CompetitionRegistrationForm: FC<{
     name: "students",
   });
 
+  const { errors } = formMethods.formState;
+
   //TODO: Wait for api
   const onSubmit = (data: CompetitionRegistration) => {
     console.log("Competition registration:", data);
@@ -61,6 +63,7 @@ const CompetitionRegistrationForm: FC<{
         <TextField
           label={t("field.teamName")}
           {...formMethods.register("name", { required: true })}
+          error={!!errors.name}
         />
 
         <div className="flex flex-col gap-1">

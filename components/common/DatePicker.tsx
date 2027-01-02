@@ -14,12 +14,22 @@ const DatePicker: DatePickerProps = ({ label, ...props }) => (
     <div
       className={cn(
         `border-primary-border text-tertiary relative flex h-8 w-full
-        items-center gap-2.5 rounded-sm border py-1 pr-1 pl-2 text-sm
-        leading-[120%] font-normal`,
+        items-center rounded-sm border text-sm leading-[120%] font-normal`,
         props.disabled && "pointer-events-none cursor-not-allowed opacity-50",
       )}
     >
-      <input type="date" {...props} className="w-full" />
+      <input
+        type="date"
+        {...props}
+        onClick={(e) => {
+          props.onClick?.(e);
+          try {
+            e.currentTarget.showPicker?.();
+          } catch {}
+        }}
+        className="absolute inset-0 h-full w-full cursor-pointer rounded-sm
+          bg-transparent pr-8 pl-2 text-sm leading-[120%] font-normal"
+      />
       <div
         className="text-primary pointer-events-none absolute top-1/2 right-0.75
           flex -translate-y-1/2 flex-col items-center"

@@ -1,18 +1,17 @@
 import Card from "@/components/common/Card";
 import MaterialIcon from "@/components/common/MaterialIcon";
 import Text from "@/components/common/Text";
-import constructName from "@/utils/helpers/constructName";
 import { StylableFC } from "@/utils/types/common";
 import { TeamMember } from "@/utils/types/competition";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { pick } from "radash";
 
 const CompetitionTeamMemberCard: StylableFC<{
   member: TeamMember;
   showCertificate: boolean;
 }> = ({ showCertificate, member }) => {
   const t = useTranslations("competition");
+  const tx = useTranslations("person.prefix");
   return (
     <Card
       className="w-full flex-row items-center justify-between gap-2 p-2!"
@@ -21,9 +20,9 @@ const CompetitionTeamMemberCard: StylableFC<{
       <div className="flex flex-row items-center gap-2">
         <MaterialIcon icon="face" className="text-primary" />
         <Text type="title">
-          {constructName(
-            pick(member.person, ["prefix", "firstname", "lastname"]),
-          )}
+          {member.info
+            ? `${tx(member.info.prefix)} ${member.info.firstname} ${member.info.lastname}`
+            : ""}
         </Text>
       </div>
       {showCertificate && (

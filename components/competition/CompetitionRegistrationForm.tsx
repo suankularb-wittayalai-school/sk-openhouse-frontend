@@ -39,10 +39,11 @@ const CompetitionRegistrationForm: FC<{
     },
   });
 
+  const gradeEnd = competition.grade_end ?? competition.grade_start;
   const gradeLevels = Array.from(
-    { length: competition.end_grade_level - competition.start_grade_level + 1 },
+    { length: gradeEnd - competition.grade_start + 1 },
     (_, i) => {
-      const level = competition.start_grade_level + i;
+      const level = competition.grade_start + i;
       return level <= 6 ? `ป.${level}` : `ม.${level - 6}`;
     },
   );

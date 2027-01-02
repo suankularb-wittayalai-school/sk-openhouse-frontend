@@ -28,9 +28,9 @@ const CompetitionDetailsDialog: StylableFC<{
     isPrimary(grade) ? grade : grade - 6;
   const gradePrefix = (grade: number) =>
     t(isPrimary(grade) ? "grade.primary" : "grade.secondary");
+  const gradeEnd = competition.grade_end ?? competition.grade_start;
   const sameLevel =
-    isPrimary(competition.start_grade_level) ===
-    isPrimary(competition.end_grade_level);
+    isPrimary(competition.grade_start) === isPrimary(gradeEnd);
   return (
     <Dialog onClickOutside={onClose}>
       <div
@@ -65,12 +65,10 @@ const CompetitionDetailsDialog: StylableFC<{
             <CompetitionRuleCard
               name={t("field.grades")}
               value={t("value.grades", {
-                startPrefix: gradePrefix(competition.start_grade_level),
-                start: toGradeLevel(competition.start_grade_level),
-                endPrefix: sameLevel
-                  ? ""
-                  : gradePrefix(competition.end_grade_level),
-                end: toGradeLevel(competition.end_grade_level),
+                startPrefix: gradePrefix(competition.grade_start),
+                start: toGradeLevel(competition.grade_start),
+                endPrefix: sameLevel ? "" : gradePrefix(gradeEnd),
+                end: toGradeLevel(gradeEnd),
               })}
             />
             <CompetitionRuleCard
@@ -93,7 +91,7 @@ const CompetitionDetailsDialog: StylableFC<{
             />
             <CompetitionRuleCard
               name={t("field.location")}
-              value={competition.location}
+              value={competition.location ?? ""}
             />
           </CardContainer>
         </div>

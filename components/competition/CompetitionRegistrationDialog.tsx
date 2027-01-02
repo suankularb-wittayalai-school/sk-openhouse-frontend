@@ -21,7 +21,7 @@ const CompetitionRegistrationDialog: StylableFC<{
   competition: Competition;
   teamMembers: TeamMember[];
   status: SubmissionStatus;
-  award: TeamAward;
+  award: TeamAward | null;
   teacher?: ExternalTeacherPerson;
   onClose: () => void;
 }> = ({ competition, teamMembers, status, award, teacher, onClose }) => {

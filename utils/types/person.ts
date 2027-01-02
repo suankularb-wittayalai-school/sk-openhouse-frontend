@@ -66,6 +66,16 @@ export type ExternalTeacherPerson = {
   email?: string;
 } & BasePerson;
 
+export type TeamMemberInfo = Pick<
+  BasePerson,
+  "prefix" | "firstname" | "lastname" | "birthdate" | "gender"
+>;
+
+export type NewTeamMember = Pick<
+  BasePerson,
+  "prefix" | "firstname" | "lastname" | "birthdate" | "gender"
+> & { grade: number };
+
 export type Child = {
   nickname?: string;
   school: string;

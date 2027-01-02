@@ -78,7 +78,7 @@ const CompetitionPage: FC<{
       {selectedCompetition && (
         <CompetitionRegistrationDialog
           competition={selectedCompetition}
-          teamMembers={team.team_members ?? []}
+          teamMembers={team.members ?? []}
           status={team.status}
           award={team.award}
           teacher={team.external_teacher}

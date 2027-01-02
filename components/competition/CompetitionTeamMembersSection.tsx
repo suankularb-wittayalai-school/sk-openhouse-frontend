@@ -16,6 +16,7 @@ const CompetitionTeamMembersSection: StylableFC<{
       <CardContainer>
         {teamMembers.map((member) => (
           <CompetitionTeamMemberCard
+            key={member.id}
             member={member}
             showCertificate={showCertificate}
           />

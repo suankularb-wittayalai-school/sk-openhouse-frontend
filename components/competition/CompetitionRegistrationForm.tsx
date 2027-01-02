@@ -16,10 +16,11 @@ const CompetitionRegistrationForm: FC<{
 }> = ({ competition, teacher }) => {
   const t = useTranslations("competition.registration");
   const router = useRouter();
+  const isSolo = competition.team_size === 1;
 
   const formMethods = useForm<CompetitionRegistration>({
     defaultValues: {
-      name: "",
+      name: isSolo ? null : "",
       teacher: {
         prefix: teacher.prefix,
         firstname: teacher.firstname,
@@ -57,18 +58,21 @@ const CompetitionRegistrationForm: FC<{
 
   //TODO: Wait for api
   const onSubmit = (data: CompetitionRegistration) => {
-    console.log("Competition registration:", data);
+    const payload = { ...data, name: isSolo ? null : data.name };
+    console.log("Competition registration:", payload);
     router.push("/competition/register/success");
   };
 
   return (
     <FormProvider {...formMethods}>
       <form className="flex flex-col gap-3" onSubmit={formMethods.handleSubmit(onSubmit)}>
-        <TextField
-          label={t("field.teamName")}
-          {...formMethods.register("name", { required: true })}
-          error={!!errors.name}
-        />
+        {!isSolo && (
+          <TextField
+            label={t("field.teamName")}
+            {...formMethods.register("name", { required: true })}
+            error={!!errors.name}
+          />
+        )}
 
         <div className="flex flex-col gap-1">
           <Text type="body">{t("section.teacher")}</Text>

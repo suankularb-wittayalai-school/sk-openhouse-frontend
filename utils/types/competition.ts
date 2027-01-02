@@ -51,7 +51,8 @@ export type CompetitionStudentRegistration = {
   birthdate: string;
 };
 
-export type CompetitionRegistration = Pick<teams, "name"> & {
+export type CompetitionRegistration = {
+  name: string | null;
   teacher: CompetitionTeacherRegistration;
   students: CompetitionStudentRegistration[];
 };

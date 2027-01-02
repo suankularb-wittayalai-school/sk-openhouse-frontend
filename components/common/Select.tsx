@@ -8,10 +8,17 @@ type SelectProps = StylableFC<
   {
     label: string;
     children: ReactNode;
+    selectClassName?: string;
   } & SelectHTMLAttributes<HTMLSelectElement>
 >;
 
-const Select: SelectProps = ({ label, children, className, ...props }) => (
+const Select: SelectProps = ({
+  label,
+  children,
+  className,
+  selectClassName,
+  ...props
+}) => (
   <div className={cn("flex flex-1 flex-col gap-0.5", className)}>
     <Text type="body">{label}</Text>
     <div
@@ -21,9 +28,12 @@ const Select: SelectProps = ({ label, children, className, ...props }) => (
       )}
     >
       <select
-        className="border-primary-border text-tertiary h-8 appearance-none
-          gap-2.5 rounded-sm border py-1 pr-8 pl-2 text-sm leading-[120%]
-          font-normal focus:outline-none"
+        className={cn(
+          `border-primary-border text-tertiary h-8 appearance-none gap-2.5
+          rounded-sm border py-1 pr-8 pl-2 text-sm leading-[120%] font-normal
+          focus:outline-none`,
+          selectClassName,
+        )}
         {...props}
       >
         {children}

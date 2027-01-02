@@ -7,32 +7,21 @@ import { CompetitionRegistration } from "@/utils/types/competition";
 import { Prefix } from "@/utils/types/person";
 import { useTranslations } from "next-intl";
 import type { FC } from "react";
-import { type FieldPath, useFormContext } from "react-hook-form";
+import { type FieldPath, useFormContext, useWatch } from "react-hook-form";
 
-export const GRADE_LEVELS = [
-  "ป.1",
-  "ป.2",
-  "ป.3",
-  "ป.4",
-  "ป.5",
-  "ป.6",
-  "ม.1",
-  "ม.2",
-  "ม.3",
-  "ม.4",
-  "ม.5",
-  "ม.6",
-];
-
-const CompetitionStudentForm: FC<{ count: number }> = ({ count }) => {
+const CompetitionStudentForm: FC<{
+  count: number;
+  gradeLevels: string[];
+}> = ({ count, gradeLevels }) => {
   const t = useTranslations("competition.registration.field");
   const tx = useTranslations("person");
 
-  const { register } = useFormContext<CompetitionRegistration>();
+  const { register, control } = useFormContext<CompetitionRegistration>();
   const fp = (
     s: FieldPath<CompetitionRegistration["students"]["0"]>,
   ): FieldPath<CompetitionRegistration> =>
     (`students.${count - 1}.` + s) as FieldPath<CompetitionRegistration>;
+  const gradeLevel = useWatch({ control, name: fp("grade_level") });
 
   return (
     <Card className="flex-col">
@@ -69,8 +58,12 @@ const CompetitionStudentForm: FC<{ count: number }> = ({ count }) => {
         <Select
           label={t("gradeLevel")}
           {...register(fp("grade_level"), { required: true })}
+          selectClassName={!gradeLevel ? "text-tertiary/50" : undefined}
         >
-          {GRADE_LEVELS.map((grade) => (
+          <option value="" disabled>
+            {t("selectGradeLevel")}
+          </option>
+          {gradeLevels.map((grade) => (
             <option value={grade} key={grade}>
               {grade}
             </option>

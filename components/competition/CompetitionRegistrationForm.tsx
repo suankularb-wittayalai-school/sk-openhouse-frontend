@@ -37,6 +37,14 @@ const CompetitionRegistrationForm: FC<{
     },
   });
 
+  const gradeLevels = Array.from(
+    { length: competition.end_grade_level - competition.start_grade_level + 1 },
+    (_, i) => {
+      const level = competition.start_grade_level + i;
+      return level <= 6 ? `ป.${level}` : `ม.${level - 6}`;
+    },
+  );
+
   const { fields: studentFields } = useFieldArray({
     control: formMethods.control,
     name: "students",
@@ -64,7 +72,11 @@ const CompetitionRegistrationForm: FC<{
           <Text type="body">{t("section.students")}</Text>
           <div className="flex flex-col gap-1.5">
             {studentFields.map((field, idx) => (
-              <CompetitionStudentForm count={idx + 1} key={field.id} />
+              <CompetitionStudentForm
+                count={idx + 1}
+                gradeLevels={gradeLevels}
+                key={field.id}
+              />
             ))}
           </div>
         </div>
